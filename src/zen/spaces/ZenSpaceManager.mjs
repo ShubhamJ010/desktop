@@ -2087,7 +2087,9 @@ class nsZenWorkspaces {
     if (emptyTab) {
       let changed =
         emptyTab.getAttribute("zen-workspace-id") !== this.activeWorkspace;
-      emptyTab.setAttribute("zen-workspace-id", this.activeWorkspace);
+      if (changed) {
+        emptyTab.setAttribute("zen-workspace-id", this.activeWorkspace);
+      }
       const container = this.activeWorkspaceStrip;
       if (container && container.firstChild !== emptyTab) {
         container.insertBefore(emptyTab, container.firstChild);
@@ -3096,8 +3098,13 @@ class nsZenWorkspaces {
           if (!this.containerSpecificEssentials) {
             return true;
           }
+          // Only the essentials container declares "container"; a tab inside
+          // it carries the same number on "usercontextid".
+          const section = entry.target.closest(".zen-essentials-container");
           const userContextId = parseInt(
-            entry.target.getAttribute("container") || "0"
+            section?.getAttribute("container") ||
+              entry.target.getAttribute("usercontextid") ||
+              "0"
           );
           return this.#spaceContainerId(w) === userContextId;
         });
