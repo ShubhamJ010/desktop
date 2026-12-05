@@ -192,7 +192,9 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/mac-cross
-          key: mac-cross-linux64
+          # Versioned: the key was fixed, so the cached cctools ld stayed at an
+          # old build that cannot parse the newer SDK's architecture list.
+          key: mac-cross-linux64-v2
 
       - name: Setup macOS cross toolchain
         if: steps.cache-mac-cross.outputs.cache-hit != 'true'
